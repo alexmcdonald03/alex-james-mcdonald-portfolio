@@ -5,6 +5,12 @@ evaluation, and a browser app to play against it.
 
 ## Play in the browser
 
+**One file, nothing to install:** open `brasswing.html` in a browser. The engine
+runs inside the page, compiled to WebAssembly. Rebuild it with `./web-page.sh`
+(needs `rustup target add wasm32-unknown-unknown`).
+
+**Or run the local server**, which uses the faster native engine:
+
 You need Rust 1.89 or newer (built and tested with 1.100.1). From this `chess/`
 directory:
 
@@ -46,6 +52,7 @@ Options: `Hash`, `Clear Hash`, `Skill Level` (1-8), `Move Overhead`, `Threads`
 | `crates/search` | evaluation, search, time management, levels |
 | `crates/uci` | the engine binary |
 | `crates/web` | local server and browser front end |
+| `crates/wasm`, `brasswing.html` | single-file browser build |
 | `crates/tools`, `match/` | opening book and match scripts |
 
 ## Testing

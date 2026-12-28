@@ -136,24 +136,23 @@ fn info_json(position: &Position, info: &Info) -> Value {
     })
 }
 
+/// The searchers are created on first use: the browser build runs several
+/// instances of this, and most never search.
+#[derive(Default)]
 pub struct App {
-    player: Mutex<Searcher>,
-    analyst: Mutex<Searcher>,
+    player: Mutex<Option<Searcher>>,
+    analyst: Mutex<Option<Searcher>>,
 }
 
-impl Default for App {
-    fn default() -> App {
-        let searcher = || Mutex::new(Searcher::new(HASH_MB, Arc::new(AtomicBool::new(false))));
-        App {
-            player: searcher(),
-            analyst: searcher(),
-        }
-    }
-}
-
-fn search(searcher: &Mutex<Searcher>, pos: &Position, limits: Limits, fresh: bool) -> Option<Info> {
+fn search(
+    searcher: &Mutex<Option<Searcher>>,
+    pos: &Position,
+    limits: Limits,
+    fresh: bool,
+) -> Option<Info> {
     // A panic in an earlier search must not disable the server.
     let mut s = searcher.lock().unwrap_or_else(|e| e.into_inner());
+    let s = s.get_or_insert_with(|| Searcher::new(HASH_MB, Arc::new(AtomicBool::new(false))));
     if fresh {
         s.clear();
     }

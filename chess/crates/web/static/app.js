@@ -17,6 +17,8 @@ let version = 0;       // bumped whenever the game changes, to drop late replies
 
 async function api(path, extra = {}) {
   const body = { fen: game.fen, moves: game.moves, level: game.level, seed: game.seed, ...extra };
+  // The single-file build runs the engine in the page instead of on a server.
+  if (window.engineApi) return window.engineApi(path, JSON.stringify(body));
   const response = await fetch(path, { method: "POST", body: JSON.stringify(body) });
   const data = await response.json();
   if (!response.ok) throw new Error(data.error);
@@ -287,6 +289,8 @@ async function exportPgn() {
   });
   $("pgn").value = pgn;
   $("download").href = "data:application/x-chess-pgn;charset=utf-8," + encodeURIComponent(pgn);
+  // Embedded pages may not start downloads; copying works there.
+  $("download").hidden = window.self !== window.top;
   $("pgnbox").hidden = false;
 }
 
@@ -298,10 +302,33 @@ async function init() {
   $("undo").addEventListener("click", undo);
   $("flip").addEventListener("click", () => { flipped = !flipped; render(); });
   $("export").addEventListener("click", exportPgn);
+  $("copy").addEventListener("click", async () => {
+    $("pgn").select();
+    try {
+      await navigator.clipboard.writeText($("pgn").value);
+      $("copy").textContent = "Copied";
+    } catch {
+      $("copy").textContent = "Selected: press Ctrl/Cmd+C";
+    }
+    setTimeout(() => { $("copy").textContent = "Copy PGN"; }, 2000);
+  });
   $("analysis").addEventListener("change", () => analyse(version));
   // The level may be changed during a game.
   $("level").addEventListener("change", () => { game.level = Number($("level").value); });
-  await newGame();
+  // Keep the game across a reload of the hosted page.
+  const hot = window.claude?.hot;
+  hot?.snapshot(() => ({ ...game, flipped }));
+  const start = async (saved) => {
+    if (!saved?.moves) return newGame();
+    ({ flipped } = saved);
+    for (const key of Object.keys(game)) game[key] = saved[key];
+    $("side").value = game.side;
+    $("level").value = game.level;
+    $("fen").value = game.fen ?? "";
+    await update();
+  };
+  if (hot?.ready) hot.ready(start);
+  else await start(hot?.data);
 }
 
 init();

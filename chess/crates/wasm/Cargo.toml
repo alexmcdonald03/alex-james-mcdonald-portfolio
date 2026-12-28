@@ -1,0 +1,12 @@
+[package]
+name = "brasswing-wasm"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+brasswing-web = { path = "../web" }

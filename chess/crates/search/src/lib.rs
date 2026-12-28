@@ -1,5 +1,6 @@
 //! Evaluation and search. Knows nothing about UCI or any user interface.
 
+mod clock;
 pub mod eval;
 pub mod level;
 pub mod search;

@@ -89,3 +89,14 @@ Every level beats the one below, but the steps are uneven, and the large ones
 
 The 200-game stability gate was rerun on this build (5+0.05): 200 normal
 terminations, no warnings; identical engines scored 72-81-47 (-16 ± 36).
+
+### Single-file page (2026-12-28)
+
+- The owner asked for the app as HTML. `brasswing.html` holds the same front end
+  plus our core, search and web API compiled to WebAssembly (no bindgen), with
+  move choice and analysis in separate workers.
+- It is committed so it can be opened without a toolchain; rebuild it with
+  `./web-page.sh` whenever the engine or front end changes.
+- The browser engine is slower than the native one (one measurement: about 1.0M
+  nodes in a 1 s analysis, against about 3.3M nodes/s natively), so the
+  time-limited levels 7 and 8 play weaker there. Level matches were native.
