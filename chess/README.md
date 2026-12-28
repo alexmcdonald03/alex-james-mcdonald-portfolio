@@ -29,7 +29,8 @@ squares. "Both sides" turns the engine off, and "Start FEN" sets up a position.
 | M6 Neural evaluation | not started |
 | M7 Endgames and research | not started |
 
-No rating has been measured against an external opponent.
+No rating has been measured against an external opponent. Each difficulty level
+beats the one below it in self-play, by uneven margins; see `DECISIONS.md`.
 
 ## Use as a UCI engine
 

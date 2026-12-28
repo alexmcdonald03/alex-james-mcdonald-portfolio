@@ -65,3 +65,27 @@ Newest milestone last. The working name of the engine is **Brasswing**.
   same levels are the UCI `Skill Level` option, so their order can be measured.
   The transposition table is cleared before each weakened move.
 - **Analysis** is always full strength (1 s), whatever the opponent level.
+
+### Measured level order (2026-12-28)
+
+Each level played the one below it. Conditions: cloud container, 4 cores Intel
+Xeon 2.1 GHz, fastchess 3d2abf7, 3 games at once, 1 thread, 16 MB hash,
+`match/books/openings.epd` in paired games, 1 s/move (level 8: 5 s/move). No
+illegal moves, crashes or time losses. Elo differences and 95% intervals are
+fastchess's, relative and from self-play only.
+
+| Match | Games | W-L-D | Score | Elo difference |
+|---|---|---|---|---|
+| L2 v L1 | 100 | 68-17-15 | 75.5% | +196 ± 73 |
+| L3 v L2 | 100 | 92-5-3 | 93.5% | +463 ± 148 |
+| L4 v L3 | 100 | 88-3-9 | 92.5% | +436 ± 135 |
+| L5 v L4 | 100 | 74-14-12 | 80.0% | +241 ± 78 |
+| L6 v L5 | 100 | 76-11-13 | 82.5% | +269 ± 76 |
+| L7 v L6 | 40 | 37-1-2 | 95.0% | too one-sided to estimate |
+| L8 v L7 | 20 | 14-3-3 | 77.5% | +215 ± 142 |
+
+Every level beats the one below, but the steps are uneven, and the large ones
+(2 to 3, 3 to 4, 6 to 7) leave wide gaps to fill.
+
+The 200-game stability gate was rerun on this build (5+0.05): 200 normal
+terminations, no warnings; identical engines scored 72-81-47 (-16 ± 36).
