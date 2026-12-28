@@ -188,8 +188,8 @@ impl App {
                     hard_time: Some(ANALYSIS_TIME),
                     ..Limits::default()
                 };
-                let info = search(&self.analyst, &game.position, limits, false)
-                    .ok_or("no legal move")?;
+                let info =
+                    search(&self.analyst, &game.position, limits, false).ok_or("no legal move")?;
                 Ok(info_json(&game.position, &info))
             }
             "/api/pgn" => {

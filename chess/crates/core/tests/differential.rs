@@ -2,7 +2,9 @@
 //! position and checking that make/unmake and incremental hashing are exact.
 
 use brasswing_core::{Move, PieceType, Position};
-use shakmaty::{CastlingMode, Chess, EnPassantMode, Position as _, fen::Fen, san::SanPlus, uci::UciMove};
+use shakmaty::{
+    CastlingMode, Chess, EnPassantMode, Position as _, fen::Fen, san::SanPlus, uci::UciMove,
+};
 
 const SEEDS: &[&str] = &[
     brasswing_core::START_FEN,

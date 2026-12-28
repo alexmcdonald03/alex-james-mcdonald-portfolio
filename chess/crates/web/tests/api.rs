@@ -9,7 +9,8 @@ fn call(app: &App, path: &str, body: Value) -> Result<Value, String> {
 
 /// A game containing en passant, both kinds of castling and a promotion,
 /// ending in mate.
-const GAME: &str = "e2e4 a7a6 e4e5 d7d5 e5d6 b8c6 d6c7 c8e6 c7d8q a8d8 g1f3 g7g6 f1c4 f8g7 e1g1 e6c4 d2d3 c4e6";
+const GAME: &str =
+    "e2e4 a7a6 e4e5 d7d5 e5d6 b8c6 d6c7 c8e6 c7d8q a8d8 g1f3 g7g6 f1c4 f8g7 e1g1 e6c4 d2d3 c4e6";
 
 #[test]
 fn a_scripted_game_exercises_special_moves() {

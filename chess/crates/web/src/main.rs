@@ -12,8 +12,16 @@ const MAX_BODY: u64 = 64 * 1024;
 
 const FILES: [(&str, &str, &str); 3] = [
     ("/", "text/html", include_str!("../static/index.html")),
-    ("/app.js", "text/javascript", include_str!("../static/app.js")),
-    ("/style.css", "text/css", include_str!("../static/style.css")),
+    (
+        "/app.js",
+        "text/javascript",
+        include_str!("../static/app.js"),
+    ),
+    (
+        "/style.css",
+        "text/css",
+        include_str!("../static/style.css"),
+    ),
 ];
 
 fn respond(request: Request, status: u16, content_type: &str, body: String) {

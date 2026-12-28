@@ -3,6 +3,7 @@ name = "brasswing-tools"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
+rust-version.workspace = true
 
 [dependencies]
 brasswing-core = { path = "../core" }

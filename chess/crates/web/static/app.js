@@ -12,6 +12,7 @@ let state = null;      // the server's view of the current position
 let selected = null;
 let flipped = false;
 let thinking = false;
+let pending = false;   // the board shown is older than the game
 let version = 0;       // bumped whenever the game changes, to drop late replies
 
 async function api(path, extra = {}) {
@@ -41,7 +42,7 @@ function pieceElement(c) {
   return span;
 }
 
-const humanToMove = () => state && !state.outcome && !thinking && (game.side === "both" || game.side === state.turn);
+const humanToMove = () => state && !pending && !state.outcome && !thinking && (game.side === "both" || game.side === state.turn);
 
 function render() {
   const board = $("board");
@@ -140,7 +141,12 @@ async function tryMove(from, to) {
   if (matches.length > 1) {
     const atVersion = version;
     const choice = await choosePromotion(state.turn);
-    if (!choice || atVersion !== version) return;
+    if (atVersion !== version) return;
+    if (!choice) {
+      selected = null;
+      render();
+      return;
+    }
     move = from + to + choice;
   }
   game.moves.push(move);
@@ -171,11 +177,13 @@ async function update() {
   const current = ++version;
   selected = null;
   thinking = false;
+  pending = true;
   $("pgnbox").hidden = true;
   try {
     const next = await api("/api/position");
     if (current !== version) return;
     state = next;
+    pending = false;
     render();
     analyse(current);
     if (!state.outcome && game.side !== "both" && state.turn !== game.side) {
