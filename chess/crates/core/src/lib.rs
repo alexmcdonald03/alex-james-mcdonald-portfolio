@@ -10,6 +10,7 @@ pub mod moves;
 pub mod outcome;
 pub mod perft;
 pub mod position;
+pub mod san;
 pub mod types;
 pub mod zobrist;
 

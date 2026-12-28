@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brasswing chess</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <section class="play">
+      <div class="board-row">
+        <div id="evalbar" title="Evaluation"><div id="evalfill"></div></div>
+        <div id="board" role="grid" aria-label="Chess board"></div>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+    <aside>
+      <h1>Brasswing</h1>
+      <fieldset>
+        <legend>New game</legend>
+        <label>You play
+          <select id="side">
+            <option value="w">White</option>
+            <option value="b">Black</option>
+            <option value="both">Both sides (no engine)</option>
+          </select>
+        </label>
+        <label>Level <select id="level"></select></label>
+        <label>Start FEN <input id="fen" placeholder="optional" spellcheck="false"></label>
+        <button id="new">New game</button>
+      </fieldset>
+      <div class="buttons">
+        <button id="undo">Undo</button>
+        <button id="flip">Flip board</button>
+        <button id="export">Export PGN</button>
+      </div>
+      <section>
+        <label class="toggle"><input type="checkbox" id="analysis" checked> Show analysis</label>
+        <p id="eval"></p>
+        <p id="line"></p>
+      </section>
+      <section>
+        <h2>Moves</h2>
+        <ol id="moves"></ol>
+      </section>
+      <section id="pgnbox" hidden>
+        <h2>PGN</h2>
+        <textarea id="pgn" rows="10" readonly></textarea>
+        <a id="download" download="brasswing.pgn">Download</a>
+      </section>
+    </aside>
+  </main>
+  <dialog id="promotion">
+    <p>Promote to</p>
+    <div id="promotion-choices"></div>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>

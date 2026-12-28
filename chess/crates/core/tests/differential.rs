@@ -2,7 +2,7 @@
 //! position and checking that make/unmake and incremental hashing are exact.
 
 use brasswing_core::{Move, PieceType, Position};
-use shakmaty::{CastlingMode, Chess, EnPassantMode, Position as _, fen::Fen, uci::UciMove};
+use shakmaty::{CastlingMode, Chess, EnPassantMode, Position as _, fen::Fen, san::SanPlus, uci::UciMove};
 
 const SEEDS: &[&str] = &[
     brasswing_core::START_FEN,
@@ -121,6 +121,21 @@ fn play_game(seed: &str, rng: &mut u64, seen: &mut Coverage) {
             assert_eq!(ours.unmake(), Some(mv));
             assert_eq!(ours, before, "{fen} {mv}");
         }
+        if seen.positions.is_multiple_of(16) {
+            for &m in moves.iter() {
+                let theirs_move = m
+                    .to_uci()
+                    .parse::<UciMove>()
+                    .unwrap()
+                    .to_move(&theirs)
+                    .unwrap();
+                assert_eq!(
+                    ours.san(m),
+                    SanPlus::from_move(theirs.clone(), theirs_move).to_string(),
+                    "{fen} {m}"
+                );
+            }
+        }
         let special: Vec<Move> = moves
             .iter()
             .copied()
@@ -144,6 +159,11 @@ fn play_game(seed: &str, rng: &mut u64, seen: &mut Coverage) {
             .unwrap()
             .to_move(&theirs)
             .unwrap();
+        assert_eq!(
+            ours.san(mv),
+            SanPlus::from_move(theirs.clone(), reference).to_string(),
+            "{fen} {mv}"
+        );
         theirs.play_unchecked(reference);
         ours.make(mv);
     }

@@ -1,0 +1,13 @@
+[package]
+name = "brasswing-uci"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "brasswing"
+path = "src/main.rs"
+
+[dependencies]
+brasswing-core = { path = "../core" }
+brasswing-search = { path = "../search" }

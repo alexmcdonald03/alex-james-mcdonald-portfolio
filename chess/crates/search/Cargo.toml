@@ -1,0 +1,8 @@
+[package]
+name = "brasswing-search"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+brasswing-core = { path = "../core" }

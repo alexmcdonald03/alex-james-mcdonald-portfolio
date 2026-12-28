@@ -48,6 +48,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "brasswing-search"
+version = "0.1.0"
+dependencies = [
+ "brasswing-core",
+]
+
+[[package]]
+name = "brasswing-tools"
+version = "0.1.0"
+dependencies = [
+ "brasswing-core",
+]
+
+[[package]]
+name = "brasswing-uci"
+version = "0.1.0"
+dependencies = [
+ "brasswing-core",
+ "brasswing-search",
+]
+
+[[package]]
 name = "btoi"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
