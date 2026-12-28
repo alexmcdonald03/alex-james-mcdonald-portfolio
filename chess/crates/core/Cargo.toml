@@ -1,0 +1,11 @@
+[package]
+name = "brasswing-core"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+# GPL-3.0. Used only by tests to cross-check our rules; never linked into the engine.
+shakmaty = "=0.31.0"
